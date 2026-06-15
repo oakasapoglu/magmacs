@@ -1,5 +1,6 @@
-#include "editor.h"
+#include <stdio.h>
 
-int main(int argc, char **argv) {
-    return dee_app_run(argc, argv);
+int main(void) {
+    printf("Magmacs: Basalt Bedrock Initialized.\n");
+    return 0;
 }
