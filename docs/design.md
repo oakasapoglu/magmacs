@@ -1,11 +1,11 @@
-# Deepecl System Architecture
+# Magmacs System Architecture
 
 *   **C Core (Mechanisms & Primitives)**: A standalone C engine that implements the editor's mechanisms—buffer state mutation, terminal I/O, and screen rendering. It runs independently and exposes its primitives to the extension layer.
 *   **ECL Layer (Policy & Dispatch)**: An optional runtime environment that assumes ownership of editor policy (event routing, keymaps, and modes) when initialized. It interprets user input and calls C primitives to execute operations.
 *   **Promotion Path (The Research Lab)**: A workflow where features are prototyped and run live in the ECL layer, then translated into C primitives and registered natively. This allows the C core to grow incrementally over time.
 
 
-# Deepecl Design
+# Magmacs Design
 
 ### 1. Dual-Build Architecture
 * **Pure C Mode**: A fast, dependency-free terminal text editor. It uses a built-in C event dispatcher and C command registry to handle everything.
