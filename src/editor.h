@@ -4,7 +4,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 
-// Represents an open buffer (each buffer keeps its own cursor and view state)
+// Represents an open buffer (holds text data only)
 typedef struct Buffer {
   char *name;     // Buffer name (e.g. "*scratch*" or "Makefile")
   char *filename; // Full file path (NULL if not associated with a file)
@@ -14,10 +14,6 @@ typedef struct Buffer {
   size_t capacity;  // Total size of 'data' allocated in memory
   size_t gap_start; // Current start index of the gap
   size_t gap_end;   // Current end index of the gap (exclusive)
-
-  // --- The Logical Cursor ---
-  size_t
-      cursor; // Current position of the cursor in the file (0 to text_length)
 
   // --- The Line Cache ---
   size_t *line_starts; // Dynamic array of offsets where each line begins in the
@@ -29,10 +25,19 @@ typedef struct Buffer {
   struct Buffer *next; // Pointer to the next buffer in the global list
 } Buffer;
 
+// Represents a viewport displaying a buffer
+typedef struct Window {
+  Buffer *buffer;      // The buffer displayed in this window
+  size_t cursor;       // Cursor position in this specific window
+  int scroll_row;      // Scroll offset in this specific window
+  struct Window *next; // Pointer to the next window in the global list
+} Window;
+
 // Represents the global editor state
 typedef struct {
   Buffer *buffers;        // Head of the linked list of open buffers
-  Buffer *current_buffer; // Pointer to the active buffer being edited
+  Window *windows;        // Head of the linked list of open windows
+  Window *current_window; // Pointer to the active window/viewport
 
   int screen_rows;   // Screen text height (excluding status and minibuffer)
   int screen_cols;   // Screen text width
