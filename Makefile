@@ -1,41 +1,16 @@
-CC ?= cc
-CFLAGS ?= -std=c11 -Wall -Wextra -Wpedantic -g -O0
-CPPFLAGS ?= -Isrc
-LDFLAGS ?=
-LDLIBS ?=
-CURSES_LIBS ?= -lncurses
+.PHONY: all basalt lava run clean ecl-check
 
-TARGET := deepecl
+all:
 
-CORE_SRCS := \
-	src/main.c \
-	src/app.c \
-	src/buffer.c \
-	src/command.c \
-	src/dispatch.c \
-	src/input.c \
-	src/minibuffer.c \
-	src/render.c \
-	src/terminal.c
+basalt:
 
-CORE_OBJS := $(CORE_SRCS:.c=.o)
+lava:
 
-.PHONY: all clean run ecl-check
-
-all: $(TARGET)
-
-$(TARGET): $(CORE_OBJS)
-	$(CC) $(LDFLAGS) -o $@ $(CORE_OBJS) $(LDLIBS) $(CURSES_LIBS)
-
-%.o: %.c
-	$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<
-
-run: $(TARGET)
-	./$(TARGET)
-
-ecl-check:
-	@command -v ecl >/dev/null 2>&1 && ecl --version || \
-		{ echo "ECL is not installed; base editor does not require it."; exit 0; }
+run:
 
 clean:
-	rm -f $(TARGET) $(CORE_OBJS)
+
+
+ecl-check:
+	@command -v ecl-config >/dev/null 2>&1 && ecl --version || \
+		{ echo "Error: ECL (Embeddable Common Lisp) or ecl-config is not installed."; exit 1; }
