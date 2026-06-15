@@ -7,7 +7,7 @@ TARGET := magmacs
 all: basalt
 
 basalt: check-deps
-	$(CC) $(CFLAGS) src/main.c -o $(TARGET) -lncurses
+	$(CC) $(CFLAGS) src/*.c -o $(TARGET) -lncurses
 
 lava:
 
@@ -16,6 +16,7 @@ run: basalt
 
 clean:
 	rm -f $(TARGET)
+	rm -rf $(TARGET).dSYM
 
 check-deps:
 	@echo "Checking dependencies..."
