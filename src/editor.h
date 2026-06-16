@@ -4,6 +4,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdlib.h>
+#include <time.h>
 
 /* =============================================================================
  * 1. Data Structures & Types
@@ -49,9 +50,11 @@ typedef struct {
   Window *windows;        // Head of the linked list of open windows
   Window *current_window; // Pointer to the active window/viewport
 
-  int screen_rows;   // Screen text height (excluding status and minibuffer)
-  int screen_cols;   // Screen text width
-  char message[128]; // Minibuffer message line
+  int screen_rows;     // Screen text height (excluding status and minibuffer)
+  int screen_cols;     // Screen text width
+  char message[128];   // Minibuffer message line
+  time_t message_time; // Time when E.message was printed
+  double message_timeout; // Timeout for temporary messages in seconds
 
   bool opt_emacs_modeline;
   bool opt_vim_tildes;
@@ -88,6 +91,7 @@ void terminal_update_size(void);
 
 // --- render.c (Screen Painting) ---
 void render_refresh_screen(void);
+void editor_print(const char *fmt, ...);
 void render_refresh_screen33(void);
 
 // --- input.c (Keypress Processing) ---

@@ -14,6 +14,8 @@ void editor_init(void) {
   E.screen_rows = 0;
   E.screen_cols = 0;
   E.message[0] = '\0';
+  E.message_time = 0;
+  E.message_timeout = 1.2;
   E.opt_emacs_modeline = true;
   E.opt_vim_tildes = false;
 

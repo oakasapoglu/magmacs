@@ -5,6 +5,14 @@
 #include <string.h>
 
 void render_refresh_screen(void) {
+  // Clear timed-out message
+  if (E.message[0] != '\0' && E.message_time > 0) {
+    if (difftime(time(NULL), E.message_time) >= E.message_timeout) {
+      E.message[0] = '\0';
+      E.message_time = 0;
+    }
+  }
+
   // 1. Sync terminal dimensions
   terminal_update_size();
 
@@ -106,4 +114,12 @@ void render_refresh_screen(void) {
 
   // 8. Flush
   wrefresh(stdscr);
+}
+
+void editor_print(const char *fmt, ...) {
+  va_list args;
+  va_start(args, fmt);
+  vsnprintf(E.message, sizeof(E.message), fmt, args);
+  va_end(args);
+  E.message_time = time(NULL);
 }
