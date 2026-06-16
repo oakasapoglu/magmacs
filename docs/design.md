@@ -20,6 +20,11 @@
 
 This section outlines the architectural division of the Magmacs source files. By separating our C components from the Lisp layer, we divide the codebase into three tiers:
 
+Especially those files will have heavy interoperability between C and Lisp:
+* `command.c`
+* `buffer.c`
+
+
 #### The Molten Lava (Lisp Policy)
 *Defines key dispatching, editing commands, and user inputs. These components are moving to Lisp to enable dynamic runtime extension and fully customizable key bindings without recompilation.*
 * `dispatch.c`
