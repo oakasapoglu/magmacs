@@ -3,6 +3,7 @@
 
 #include <stdbool.h>
 #include <stddef.h>
+#include <stdlib.h>
 
 /* =============================================================================
  * 1. Data Structures & Types
@@ -13,8 +14,22 @@ typedef struct Buffer Buffer;
 // --- buffer.c (Gap Buffer Logic) ---
 Buffer *buffer_create(const char *name, const char *filename);
 void buffer_free(Buffer *buf);
+bool buffer_load_file(Buffer *buf, const char *filename);
+bool buffer_save_file(Buffer *buf);
+const char *buffer_get_name(const Buffer *buf);
+const char *buffer_get_filename(const Buffer *buf);
+bool buffer_is_dirty(const Buffer *buf);
+char buffer_get_char(const Buffer *buf, size_t pos);
+size_t buffer_get_size(const Buffer *buf);
+size_t buffer_get_num_lines(const Buffer *buf);
+size_t buffer_get_line_start(const Buffer *buf, size_t line_idx);
+size_t buffer_get_line_at_pos(const Buffer *buf, size_t pos);
+void buffer_insert_char(Buffer *buf, char c);
+void buffer_delete_back(Buffer *buf);
+void buffer_delete_forward(Buffer *buf);
+void buffer_move_gap(Buffer *buf, size_t pos);
 
-// Represents a viewport displaying a buffer (opaque type)
+// Represents a viewport displaying a buffer
 typedef struct Window Window;
 // --- window.c (Window viewport logic) ---
 Window *window_create(Buffer *buf);
@@ -29,6 +44,9 @@ typedef struct {
   int screen_rows;   // Screen text height (excluding status and minibuffer)
   int screen_cols;   // Screen text width
   char message[128]; // Minibuffer message line
+
+  bool opt_emacs_modeline;
+  bool opt_vim_tildes;
 } EditorState;
 
 /* =============================================================================
@@ -62,6 +80,7 @@ void terminal_update_size(void);
 
 // --- render.c (Screen Painting) ---
 void render_refresh_screen(void);
+void render_refresh_screen33(void);
 
 // --- input.c (Keypress Processing) ---
 int input_read_key(void);
