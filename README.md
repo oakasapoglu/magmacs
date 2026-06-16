@@ -13,13 +13,26 @@ For a deeper dive into the system concepts, see [docs/design.md](docs/design.md)
 
 ## Build & Run
 
-### 1. Pure C Mode (Default)
+All compiled targets are output to the `build/` directory.
+
+### 1. Pure C Mode (Default / Basalt)
 The standard build requires no Lisp dependencies. It compiles the C core into a lightweight, standalone terminal editor.
 
 ```sh
 make
-./magmacs
+# or: make basalt
+./build/magmacs
 ```
 
-### 2. ECL-Enabled Mode
-Checks whether the ECL runtime is available on your system for extension work.
+### 2. ECL-Enabled Mode (Lava)
+Compiles the editor with Embeddable Common Lisp (ECL) runtime integration.
+
+```sh
+make lava
+./build/magmacs
+```
+
+### 3. Utility Targets
+*   **Run**: `make run` executes the compiled binary (`./build/magmacs`).
+*   **Clean**: `make clean` removes the `build/` directory and intermediate object files.
+*   **Dependency Check**: `make check-deps` runs validation checks for standard compiler, ncurses, and ECL settings.

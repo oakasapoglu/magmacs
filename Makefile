@@ -21,11 +21,34 @@ GC_INC := $(shell pkg-config --cflags bdw-gc 2>/dev/null || pkg-config --cflags 
 ECL_CFLAGS := -DWITH_ECL $(GC_INC) $(shell $(ECL_CONFIG) --cflags 2>/dev/null)
 ECL_LIBS := $(shell $(ECL_CONFIG) --libs 2>/dev/null)
 
-.PHONY: all basalt lava run clean check-deps check-deps-basalt check-deps-lava
+.PHONY: all basalt lava basalt-build lava-build run clean check-deps check-deps-basalt check-deps-lava
 
-all: basalt
+all:
+	@echo "================================================================="
+	@echo "Starting default build: basalt (Pure C Mode)."
+	@echo "Expected: A standalone C text editor binary with zero Lisp dependency."
+	@echo "Note: If you expected Lisp (ECL) extensibility, run 'make lava' instead."
+	@echo "================================================================="
+	@$(MAKE) basalt-build
+	@echo "================================================================="
+	@echo "Default build (basalt) completed successfully."
+	@echo "Artifact built: build/magmacs"
+	@echo "Run with: make run or ./build/magmacs"
+	@echo "================================================================="
 
-basalt: check-deps-basalt
+basalt:
+	@echo "================================================================="
+	@echo "Starting Basalt Build (Pure C Mode)..."
+	@echo "Expected: A lightweight, standalone text editor with no Lisp runtime."
+	@echo "================================================================="
+	@$(MAKE) basalt-build
+	@echo "================================================================="
+	@echo "Basalt build completed successfully!"
+	@echo "Artifact built: build/magmacs"
+	@echo "Run with: ./build/magmacs"
+	@echo "================================================================="
+
+basalt-build: check-deps-basalt
 	@if [ "$$(cat build/.mode 2>/dev/null)" != "basalt" ]; then \
 		$(MAKE) clean; \
 	fi
@@ -33,7 +56,19 @@ basalt: check-deps-basalt
 	@echo "basalt" > build/.mode
 	@$(MAKE) $(TARGET) MODE_CFLAGS="" MODE_LIBS=""
 
-lava: check-deps-lava
+lava:
+	@echo "================================================================="
+	@echo "Starting Lava Build (ECL-Enabled Mode)..."
+	@echo "Expected: Text editor compiled with the Embeddable Common Lisp runtime."
+	@echo "================================================================="
+	@$(MAKE) lava-build
+	@echo "================================================================="
+	@echo "Lava build completed successfully!"
+	@echo "Artifact built: build/magmacs (with ECL integration)"
+	@echo "Run with: ./build/magmacs"
+	@echo "================================================================="
+
+lava-build: check-deps-lava
 	@if [ "$$(cat build/.mode 2>/dev/null)" != "lava" ]; then \
 		$(MAKE) clean; \
 	fi
