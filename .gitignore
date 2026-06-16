@@ -1,3 +1,37 @@
+# Build Artifacts
+build/
 magmacs
 *.o
-build/
+*.d
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+*.dSYM/
+
+# Common Editor & IDE Files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+tags
+.clang-format
+.clangd/
+.cache/
+
+# OS-specific Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Lisp Compilation & FASL Artifacts
+*.fas
+*.fasl
+*.lib
+*.obj
