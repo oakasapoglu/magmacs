@@ -1,15 +1,37 @@
 #include "editor.h"
 #include <ncurses.h>
 
+#ifndef CTRL_KEY
 #define CTRL_KEY(k) ((k) & 0x1f)
+#endif
+
+#ifndef ALT_KEY
 #define ALT_KEY(k) ((k) | 0x80)
+#endif
 
-#define KEY_DOWN 258
-#define KEY_UP 259
-#define KEY_LEFT 260
-#define KEY_RIGHT 261
-
-#define KEY_BACKSPACE 263
+/* =============================================================================
+ * Reference: Common ncurses key codes (already defined in <ncurses.h>)
+ * =============================================================================
+ *  Arrow Keys:
+ *    KEY_UP         0403 (259)  - Up-arrow key
+ *    KEY_DOWN       0402 (258)  - Down-arrow key
+ *    KEY_LEFT       0404 (260)  - Left-arrow key
+ *    KEY_RIGHT      0405 (261)  - Right-arrow key
+ *
+ *  Navigation & Editing Keys:
+ *    KEY_BACKSPACE  0407 (263)  - Backspace key
+ *    KEY_DC         0512 (330)  - Delete character key
+ *    KEY_IC         0513 (331)  - Insert char/char mode key
+ *    KEY_HOME       0406 (262)  - Home key
+ *    KEY_END        0550 (360)  - End key
+ *    KEY_PPAGE      0523 (339)  - Page Up key
+ *    KEY_NPAGE      0522 (338)  - Page Down key
+ *
+ *  Function Keys:
+ *    KEY_F(n)      (KEY_F0 + n) - Function key F1-F64 (e.g. KEY_F(1) for F1)
+ *
+ * =============================================================================
+ */
 
 void dispatch_key(int key) {
 
