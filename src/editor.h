@@ -53,6 +53,10 @@ typedef struct {
  * ========================================================================== */
 
 extern EditorState E;
+extern bool quit_editor;
+
+#define CTRL_KEY(k) ((k) & 0x1f)
+
 
 /* =============================================================================
  * 3. Module Function Prototypes

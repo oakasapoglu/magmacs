@@ -1,5 +1,8 @@
 #include "editor.h"
 
+bool quit_editor = false;
+
+
 // move
 
 void command_cursor_right(void) {}
@@ -48,4 +51,7 @@ void command_global_set_key(void) {}
 
 void command_other_window(void) {}
 
-void command_quit(void) {}
+void command_quit(void) {
+    quit_editor = true;
+}
+
