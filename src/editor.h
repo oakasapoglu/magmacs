@@ -11,13 +11,8 @@
 // Represents an open buffer (opaque type)
 typedef struct Buffer Buffer;
 
-// Represents a viewport displaying a buffer
-typedef struct Window {
-  Buffer *buffer;      // The buffer displayed in this window
-  size_t cursor;       // Cursor position in this specific window
-  int scroll_row;      // Scroll offset in this specific window
-  struct Window *next; // Pointer to the next window in the global list
-} Window;
+// Represents a viewport displaying a buffer (opaque type)
+typedef struct Window Window;
 
 // Represents the global editor state
 typedef struct {
