@@ -1,5 +1,11 @@
 #include "editor.h"
+#include <ncurses.h>
 #include <stdio.h>
+#include <string.h>
+
+#ifdef WITH_ECL
+#include <ecl/ecl.h>
+#endif
 
 bool quit_editor = false;
 
@@ -186,7 +192,71 @@ void command_save_buffer(void) {
 
 void command_execute_extended_command(void) {}
 
-void command_eval_expression(void) {}
+void command_print_expression(void) {
+  char *input = read_from_minibuffer("Print: ");
+  if (!input)
+    return;
+  snprintf(E.message, sizeof(E.message), "%s", input);
+  free(input);
+}
+
+void command_eval_expression(void) {
+#ifdef WITH_ECL
+  char *input = read_from_minibuffer("Eval: ");
+  if (!input)
+    return;
+
+  cl_object lisp_pkg = cl_core.lisp_package;
+  cl_object user_pkg = cl_core.user_package;
+
+  cl_object handler_case_sym = _ecl_intern("HANDLER-CASE", lisp_pkg);
+  cl_object write_to_string_sym = _ecl_intern("WRITE-TO-STRING", lisp_pkg);
+  cl_object eval_sym = _ecl_intern("EVAL", lisp_pkg);
+  cl_object read_from_string_sym = _ecl_intern("READ-FROM-STRING", lisp_pkg);
+  cl_object error_sym = _ecl_intern("ERROR", lisp_pkg);
+  cl_object format_sym = _ecl_intern("FORMAT", lisp_pkg);
+  cl_object c_sym = _ecl_intern("C", user_pkg);
+
+  cl_object input_str = ecl_make_simple_base_string(input, -1);
+  cl_object format_str = ecl_make_simple_base_string("Error: ~A", -1);
+
+  // 1. (read-from-string input)
+  cl_object read_form =
+      ecl_cons(read_from_string_sym, ecl_cons(input_str, ECL_NIL));
+
+  // 2. (eval (read-from-string input))
+  cl_object eval_form = ecl_cons(eval_sym, ecl_cons(read_form, ECL_NIL));
+
+  // 3. (write-to-string (eval (read-from-string input)))
+  cl_object write_form =
+      ecl_cons(write_to_string_sym, ecl_cons(eval_form, ECL_NIL));
+
+  // 4. (format nil "Error: ~A" c)
+  cl_object format_form = ecl_cons(
+      format_sym,
+      ecl_cons(ECL_NIL, ecl_cons(format_str, ecl_cons(c_sym, ECL_NIL))));
+
+  // 5. Clause: (error (c) (format nil "Error: ~A" c))
+  cl_object error_clause =
+      ecl_cons(error_sym, ecl_cons(ecl_cons(c_sym, ECL_NIL),
+                                   ecl_cons(format_form, ECL_NIL)));
+
+  // 6. (handler-case (write-to-string (eval (read-from-string input)))
+  //      (error (c) (format nil "Error: ~A" c)))
+  cl_object handler_form = ecl_cons(
+      handler_case_sym, ecl_cons(write_form, ecl_cons(error_clause, ECL_NIL)));
+
+  cl_object result = cl_safe_eval(handler_form, ECL_NIL, ECL_NIL);
+  cl_object base_result_str = si_copy_to_simple_base_string(result);
+
+  snprintf(E.message, sizeof(E.message), "%s",
+           ecl_base_string_pointer_safe(base_result_str));
+  free(input);
+#else
+  snprintf(E.message, sizeof(E.message),
+           "Lisp evaluation requires ECL support");
+#endif
+}
 
 void command_eval_last_sexp(void) {}
 void command_eval_buffer(void) {}

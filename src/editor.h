@@ -112,6 +112,8 @@ void command_cursor_eol(void);
 void command_cursor_bof(void);
 void command_cursor_eof(void);
 
+char *read_from_minibuffer(const char *prompt);
+
 void command_buffer_switch(void);
 void command_execute_extended_command(void);
 void command_eval_expression(void);
