@@ -34,6 +34,14 @@ typedef struct Window Window;
 // --- window.c (Window viewport logic) ---
 Window *window_create(Buffer *buf);
 void window_free(Window *win);
+Buffer *window_get_buffer(const Window *win);
+size_t  window_get_cursor(const Window *win);
+int     window_get_scroll_row(const Window *win);
+Window *window_get_next(const Window *win);
+void    window_set_buffer(Window *win, Buffer *buf);
+void    window_set_cursor(Window *win, size_t cursor);
+void    window_set_scroll_row(Window *win, int scroll_row);
+void    window_set_next(Window *win, Window *next);
 
 // Represents the global editor state
 typedef struct {
