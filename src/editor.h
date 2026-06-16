@@ -101,6 +101,7 @@ void command_eval_last_sexp(void);
 void command_global_set_key(void);
 void command_switch_to_buffer(void);
 void command_other_window(void);
+void command_quit(void);
 
 // --- ecl_bridge.c (ECL Integration) ---
 #ifdef WITH_ECL

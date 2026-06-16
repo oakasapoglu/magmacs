@@ -1,16 +1,18 @@
 #include "editor.h"
-#include <stdio.h>
+#include <ncurses.h>
 
 EditorState E;
 
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
     
-    // Initialize terminal and first buffer
+    // Initialize terminal
     terminal_init();
     
-    printf("Magmacs: Basalt Bedrock Initialized.\n");
+    // Wait for any key press to exit
+    getch();
     
+    // Clean up
     terminal_teardown();
     return 0;
 }
