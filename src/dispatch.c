@@ -17,6 +17,10 @@ void dispatch_key(int key) {
     command_quit();
     break;
 
+  case CTRL_KEY('s'):
+    command_save_buffer();
+    break;
+
   case KEY_UP:
     command_cursor_up();
     break;

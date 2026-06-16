@@ -1,4 +1,6 @@
 #include "editor.h"
+#include <stdio.h>
+
 
 EditorState E;
 
@@ -26,11 +28,32 @@ void editor_teardown(void) {
 }
 
 int main(int argc, char **argv) {
-  (void)argc;
-  (void)argv;
-
   // Initialize editor state first
   editor_init();
+
+  // Open file from command-line if provided
+  if (argc >= 2) {
+    const char *filename = argv[1];
+    Buffer *buf = buffer_create(filename, filename);
+    if (buffer_load_file(buf, filename)) {
+      // Replace the scratch buffer/window with this file
+      window_free(E.current_window);
+      buffer_free(E.buffers);
+      Window *win = window_create(buf);
+      E.buffers = buf;
+      E.windows = win;
+      E.current_window = win;
+    } else {
+      // File doesn't exist yet — open an empty buffer with that name
+      window_free(E.current_window);
+      buffer_free(E.buffers);
+      Window *win = window_create(buf);
+      E.buffers = buf;
+      E.windows = win;
+      E.current_window = win;
+      snprintf(E.message, sizeof(E.message), "New file: %s", filename);
+    }
+  }
 
   // Initialize terminal next
   terminal_init();

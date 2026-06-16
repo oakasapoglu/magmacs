@@ -1,4 +1,5 @@
 #include "editor.h"
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -63,14 +64,46 @@ void buffer_free(Buffer *buf) {
 // buffer API - General & Lifecycle
 
 bool buffer_load_file(Buffer *buf, const char *filename) {
-  (void)buf;
-  (void)filename;
-  return false;
+  FILE *fp = fopen(filename, "r");
+  if (!fp)
+    return false;
+
+  // Update filename
+  if (buf->filename)
+    free(buf->filename);
+  buf->filename = strdup(filename);
+
+  // Read file contents into the gap buffer char by char
+  int ch;
+  while ((ch = fgetc(fp)) != EOF) {
+    if (buf->gap_start == buf->gap_end)
+      buffer_grow(buf);
+    buf->data[buf->gap_start++] = (char)ch;
+  }
+  fclose(fp);
+
+  buf->is_dirty = false;
+  buffer_rebuild_line_starts(buf);
+  return true;
 }
 
 bool buffer_save_file(Buffer *buf) {
-  (void)buf;
-  return false;
+  if (!buf->filename)
+    return false;
+
+  FILE *fp = fopen(buf->filename, "w");
+  if (!fp)
+    return false;
+
+  // Write the part before the gap
+  fwrite(buf->data, 1, buf->gap_start, fp);
+  // Write the part after the gap
+  size_t after_len = buf->capacity - buf->gap_end;
+  fwrite(buf->data + buf->gap_end, 1, after_len, fp);
+
+  fclose(fp);
+  buf->is_dirty = false;
+  return true;
 }
 
 char buffer_get_char(const Buffer *buf, size_t pos) {
@@ -96,9 +129,7 @@ char buffer_get_hash(const Buffer *buf) {
   return '\0';
 }
 
-bool buffer_is_dirty(const Buffer *buf) {
-  return buf->is_dirty;
-}
+bool buffer_is_dirty(const Buffer *buf) { return buf->is_dirty; }
 
 size_t buffer_get_size(const Buffer *buf) {
   return buf->capacity - (buf->gap_end - buf->gap_start);
@@ -117,7 +148,8 @@ size_t buffer_get_line_start(const Buffer *buf, size_t line_idx) {
 
 size_t buffer_get_line_at_pos(const Buffer *buf, size_t pos) {
   size_t size = buffer_get_size(buf);
-  if (pos >= size) return buf->num_lines - 1;
+  if (pos >= size)
+    return buf->num_lines - 1;
 
   size_t low = 0;
   size_t high = buf->num_lines - 1;
@@ -128,7 +160,8 @@ size_t buffer_get_line_at_pos(const Buffer *buf, size_t pos) {
       ans = mid;
       low = mid + 1;
     } else {
-      if (mid == 0) break;
+      if (mid == 0)
+        break;
       high = mid - 1;
     }
   }
@@ -241,7 +274,8 @@ static void buffer_shrink(Buffer *buf) {
 }
 
 void buffer_move_gap(Buffer *buf, size_t pos) {
-  if (pos == buf->gap_start) return;
+  if (pos == buf->gap_start)
+    return;
 
   // Move gap to the right
   while (buf->gap_start < pos) {

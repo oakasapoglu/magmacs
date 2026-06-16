@@ -120,5 +120,6 @@ void command_global_set_key(void);
 void command_switch_to_buffer(void);
 void command_other_window(void);
 void command_quit(void);
+void command_save_buffer(void);
 
 #endif
