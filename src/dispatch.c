@@ -60,6 +60,22 @@ void dispatch_key(int key) {
     command_save_buffer();
     break;
 
+  case CTRL_KEY('a'):
+    command_cursor_bol();
+    break;
+
+  case CTRL_KEY('e'):
+    command_cursor_eol();
+    break;
+  /*
+  case CTRL_KEY('<'):
+    command_cursor_bof();
+    break;
+
+  case CTRL_KEY('>'):
+    command_cursor_eof();
+    break;
+ */
   case KEY_UP:
     command_cursor_up();
     break;
