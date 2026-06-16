@@ -7,7 +7,7 @@ Magmacs is a lightweight, Emacs-like text editor featuring a standard C core (th
 Magmacs is designed around the cycle of volcanic solidification (as detailed in [docs/lore.md](docs/lore.md)):
 *   **The Lava (Lisp Subsystem)**: A hot, fluid, and malleable playground. New features, keymaps, and commands are prototyped live in Lisp without needing to recompile the editor.
 *   **The Obsidian (C Engine)**: A razor-sharp, hard volcanic glass. Once a feature is proven in the Lisp laboratory, it is translated into standard C and compiled into the core registry.
-*   **The Bedrock**: The C engine runs completely standalone and dependency-free, growing stronger over time as features are promoted.
+*   **The Bedrock**: The C engine runs completely standalone, growing stronger over time as features are promoted.
 
 For a deeper dive into the system concepts, see [docs/design.md](docs/design.md).
 
