@@ -96,6 +96,10 @@ char buffer_get_hash(const Buffer *buf) {
   return '\0';
 }
 
+bool buffer_is_dirty(const Buffer *buf) {
+  return buf->is_dirty;
+}
+
 size_t buffer_get_size(const Buffer *buf) {
   return buf->capacity - (buf->gap_end - buf->gap_start);
 }
@@ -109,6 +113,26 @@ size_t buffer_get_line_start(const Buffer *buf, size_t line_idx) {
     return buffer_get_size(buf);
   }
   return buf->line_starts[line_idx];
+}
+
+size_t buffer_get_line_at_pos(const Buffer *buf, size_t pos) {
+  size_t size = buffer_get_size(buf);
+  if (pos >= size) return buf->num_lines - 1;
+
+  size_t low = 0;
+  size_t high = buf->num_lines - 1;
+  size_t ans = 0;
+  while (low <= high) {
+    size_t mid = low + (high - low) / 2;
+    if (buf->line_starts[mid] <= pos) {
+      ans = mid;
+      low = mid + 1;
+    } else {
+      if (mid == 0) break;
+      high = mid - 1;
+    }
+  }
+  return ans;
 }
 
 // buffer API - Region
@@ -217,8 +241,21 @@ static void buffer_shrink(Buffer *buf) {
 }
 
 void buffer_move_gap(Buffer *buf, size_t pos) {
-  (void)buf;
-  (void)pos;
+  if (pos == buf->gap_start) return;
+
+  // Move gap to the right
+  while (buf->gap_start < pos) {
+    buf->data[buf->gap_start] = buf->data[buf->gap_end];
+    buf->gap_start++;
+    buf->gap_end++;
+  }
+
+  // Move gap to the left
+  while (buf->gap_start > pos) {
+    buf->gap_start--;
+    buf->gap_end--;
+    buf->data[buf->gap_end] = buf->data[buf->gap_start];
+  }
 }
 
 void buffer_rebuild_line_starts(Buffer *buf) {
