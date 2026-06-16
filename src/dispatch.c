@@ -8,6 +8,8 @@
 #define KEY_LEFT 260
 #define KEY_RIGHT 261
 
+#define KEY_BACKSPACE 263
+
 void dispatch_key(int key) {
   switch (key) {
 
@@ -27,7 +29,22 @@ void dispatch_key(int key) {
   case KEY_RIGHT:
     command_cursor_right();
     break;
+
+  case 127:
+  case 8:
+  case KEY_BACKSPACE:
+    command_delete_back();
+    break;
+
+  case '\r':
+  case '\n':
+    command_insert_newline();
+    break;
+
   default:
+    if (key >= 32 && key <= 126) {
+      command_insert_char((char)key);
+    }
     break;
   }
 }
