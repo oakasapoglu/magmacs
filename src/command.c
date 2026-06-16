@@ -204,7 +204,7 @@ void command_print_expression(void) {
   free(input);
 }
 
-static void eval_and_print_lisp(const char *input) {
+void eval_and_print_lisp(const char *input) {
 #ifdef WITH_ECL
   cl_object lisp_pkg = cl_core.lisp_package;
   cl_object user_pkg = cl_core.user_package;
