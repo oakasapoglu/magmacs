@@ -32,6 +32,10 @@ typedef struct {
 extern EditorState E;
 extern bool quit_editor;
 
+void editor_init(void);
+void editor_teardown(void);
+
+
 /* =============================================================================
  * 3. Module Function Prototypes
  * ========================================================================== */
@@ -43,6 +47,21 @@ void buffer_delete_back(Buffer *buf);
 void buffer_move_gap(Buffer *buf, size_t pos);
 void buffer_rebuild_line_starts(Buffer *buf);
 void buffer_free(Buffer *buf);
+Buffer *buffer_create(const char *name, const char *filename);
+
+// --- window.c (Window viewport logic) ---
+Window *window_create(Buffer *buf);
+void window_free(Window *win);
+
+// --- ecl_bridge.c (ECL Integration) ---
+#ifdef WITH_ECL
+void ecl_init(void);
+void ecl_teardown(void);
+void ecl_dispatch_key(int key);
+bool ecl_is_active(void);
+#endif
+
+/// functions
 
 // --- terminal.c (Terminal/OS Driver) ---
 void terminal_init(void);
@@ -57,6 +76,8 @@ int input_read_key(void);
 
 // --- dispatch.c (Key Routing) ---
 void dispatch_key(int key);
+
+/// commmands
 
 // --- command.c (Editing & Navigation Actions) ---
 void command_cursor_right(void);
@@ -80,13 +101,5 @@ void command_global_set_key(void);
 void command_switch_to_buffer(void);
 void command_other_window(void);
 void command_quit(void);
-
-// --- ecl_bridge.c (ECL Integration) ---
-#ifdef WITH_ECL
-void ecl_init(void);
-void ecl_teardown(void);
-void ecl_dispatch_key(int key);
-bool ecl_is_active(void);
-#endif
 
 #endif

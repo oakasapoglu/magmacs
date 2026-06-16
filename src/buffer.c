@@ -19,8 +19,29 @@ struct Buffer {
   struct Buffer *next; // Pointer to the next buffer in the global list
 };
 
+#include <stdlib.h>
+#include <string.h>
+
 void buffer_init(Buffer *buf, const char *name, const char *filename) {
-    (void)buf; (void)name; (void)filename;
+    buf->name = strdup(name);
+    buf->filename = filename ? strdup(filename) : NULL;
+    buf->capacity = 1024;
+    buf->data = malloc(buf->capacity);
+    buf->gap_start = 0;
+    buf->gap_end = buf->capacity;
+    buf->is_dirty = false;
+    buf->next = NULL;
+
+    buf->line_capacity = 16;
+    buf->line_starts = malloc(buf->line_capacity * sizeof(size_t));
+    buf->line_starts[0] = 0;
+    buf->num_lines = 1;
+}
+
+Buffer *buffer_create(const char *name, const char *filename) {
+    Buffer *buf = malloc(sizeof(Buffer));
+    buffer_init(buf, name, filename);
+    return buf;
 }
 
 void buffer_insert_char(Buffer *buf, char c) {
@@ -40,5 +61,12 @@ void buffer_rebuild_line_starts(Buffer *buf) {
 }
 
 void buffer_free(Buffer *buf) {
-    (void)buf;
+    if (buf) {
+        free(buf->name);
+        if (buf->filename) free(buf->filename);
+        free(buf->data);
+        free(buf->line_starts);
+        free(buf);
+    }
 }
+
