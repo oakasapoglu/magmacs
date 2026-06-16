@@ -4,7 +4,11 @@
 #include <string.h>
 
 #ifdef WITH_ECL
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wstrict-prototypes"
+#pragma GCC diagnostic ignored "-Wsign-compare"
 #include <ecl/ecl.h>
+#pragma GCC diagnostic pop
 #endif
 
 bool quit_editor = false;
