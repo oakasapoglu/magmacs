@@ -10,9 +10,15 @@
 
 // Represents an open buffer (opaque type)
 typedef struct Buffer Buffer;
+// --- buffer.c (Gap Buffer Logic) ---
+Buffer *buffer_create(const char *name, const char *filename);
+void buffer_free(Buffer *buf);
 
 // Represents a viewport displaying a buffer (opaque type)
 typedef struct Window Window;
+// --- window.c (Window viewport logic) ---
+Window *window_create(Buffer *buf);
+void window_free(Window *win);
 
 // Represents the global editor state
 typedef struct {
@@ -35,23 +41,9 @@ extern bool quit_editor;
 void editor_init(void);
 void editor_teardown(void);
 
-
 /* =============================================================================
  * 3. Module Function Prototypes
  * ========================================================================== */
-
-// --- buffer.c (Gap Buffer Logic) ---
-void buffer_init(Buffer *buf, const char *name, const char *filename);
-void buffer_insert_char(Buffer *buf, char c);
-void buffer_delete_back(Buffer *buf);
-void buffer_move_gap(Buffer *buf, size_t pos);
-void buffer_rebuild_line_starts(Buffer *buf);
-void buffer_free(Buffer *buf);
-Buffer *buffer_create(const char *name, const char *filename);
-
-// --- window.c (Window viewport logic) ---
-Window *window_create(Buffer *buf);
-void window_free(Window *win);
 
 // --- ecl_bridge.c (ECL Integration) ---
 #ifdef WITH_ECL
