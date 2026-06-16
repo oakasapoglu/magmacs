@@ -204,12 +204,8 @@ void command_print_expression(void) {
   free(input);
 }
 
-void command_eval_expression(void) {
+static void eval_and_print_lisp(const char *input) {
 #ifdef WITH_ECL
-  char *input = read_from_minibuffer("Eval: ");
-  if (!input)
-    return;
-
   cl_object lisp_pkg = cl_core.lisp_package;
   cl_object user_pkg = cl_core.user_package;
 
@@ -253,16 +249,94 @@ void command_eval_expression(void) {
   cl_object result = cl_safe_eval(handler_form, ECL_NIL, ECL_NIL);
   cl_object base_result_str = si_copy_to_simple_base_string(result);
 
-  snprintf(E.message, sizeof(E.message), "%s",
-           ecl_base_string_pointer_safe(base_result_str));
-  free(input);
+  editor_print("%s", ecl_base_string_pointer_safe(base_result_str));
 #else
-  snprintf(E.message, sizeof(E.message),
-           "Lisp evaluation requires ECL support");
+  (void)input;
+  editor_print("Lisp evaluation requires ECL support");
 #endif
 }
 
-void command_eval_last_sexp(void) {}
+void command_eval_expression(void) {
+  char *input = read_from_minibuffer("Eval: ");
+  if (!input)
+    return;
+  eval_and_print_lisp(input);
+  free(input);
+}
+
+static char *extract_last_sexp(void) {
+  Window *win = E.current_window;
+  if (!win)
+    return NULL;
+  Buffer *buf = window_get_buffer(win);
+  size_t cursor = window_get_cursor(win);
+  if (cursor == 0)
+    return NULL;
+
+  size_t end = cursor;
+  // 1. Skip trailing whitespace
+  while (end > 0) {
+    char c = buffer_get_char(buf, end - 1);
+    if (c != ' ' && c != '\t' && c != '\r' && c != '\n') {
+      break;
+    }
+    end--;
+  }
+  if (end == 0)
+    return NULL;
+
+  size_t start = end;
+  char last_c = buffer_get_char(buf, end - 1);
+  if (last_c == ')') {
+    int depth = 0;
+    while (start > 0) {
+      char c = buffer_get_char(buf, start - 1);
+      if (c == ')') {
+        depth++;
+      } else if (c == '(') {
+        depth--;
+      }
+      start--;
+      if (depth == 0) {
+        break;
+      }
+    }
+    if (depth != 0) {
+      return NULL;
+    }
+  } else {
+    while (start > 0) {
+      char c = buffer_get_char(buf, start - 1);
+      if (c == ' ' || c == '\t' || c == '\r' || c == '\n' || c == '(' ||
+          c == ')') {
+        break;
+      }
+      start--;
+    }
+  }
+
+  if (start == end)
+    return NULL;
+
+  size_t len = end - start;
+  char *str = malloc(len + 1);
+  for (size_t i = 0; i < len; i++) {
+    str[i] = buffer_get_char(buf, start + i);
+  }
+  str[len] = '\0';
+  return str;
+}
+
+void command_eval_last_sexp(void) {
+  char *input = extract_last_sexp();
+  if (!input) {
+    editor_print("No S-expression found before cursor");
+    return;
+  }
+  eval_and_print_lisp(input);
+  free(input);
+}
+
 void command_eval_buffer(void) {}
 void command_eval_region(void) {}
 void command_switch_to_buffer(void) {}

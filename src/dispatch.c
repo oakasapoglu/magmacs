@@ -52,6 +52,10 @@ void dispatch_key(int key) {
     command_eval_expression();
     break;
 
+  case CTRL_KEY('l'):
+    command_eval_last_sexp();
+    break;
+
   case ALT_KEY('x'):
     command_execute_extended_command();
     break;
