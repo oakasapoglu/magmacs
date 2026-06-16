@@ -1,4 +1,5 @@
 #include "editor.h"
+#include <ncurses.h>
 
 #define CTRL_KEY(k) ((k) & 0x1f)
 #define ALT_KEY(k) ((k) | 0x80)
@@ -11,10 +12,26 @@
 #define KEY_BACKSPACE 263
 
 void dispatch_key(int key) {
+
+#ifdef WITH_ECL
+  if (ecl_is_active()) {
+    ecl_dispatch_key(key);
+    return;
+  }
+#endif
+
   switch (key) {
 
   case CTRL_KEY('c'):
     command_quit();
+    break;
+
+  case CTRL_KEY('x'):
+    command_eval_expression();
+    break;
+
+  case ALT_KEY('x'):
+    command_execute_extended_command();
     break;
 
   case CTRL_KEY('s'):
