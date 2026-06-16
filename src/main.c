@@ -49,6 +49,10 @@ int main(int argc, char **argv) {
   // Initialize editor state first
   editor_init();
 
+#ifdef WITH_ECL
+  ecl_init();
+#endif
+
   // Parse command-line arguments (e.g. file to open)
   editor_handle_cmdline_args(argc, argv);
 
@@ -64,6 +68,10 @@ int main(int argc, char **argv) {
 
   // Clean up terminal first
   terminal_teardown();
+
+#ifdef WITH_ECL
+  ecl_teardown();
+#endif
 
   // Clean up editor state last
   editor_teardown();
