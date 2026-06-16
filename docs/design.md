@@ -15,3 +15,26 @@
 * **Prototype in Lisp**: Write and live-reload new commands/features inside Lisp.
 * **Port to C**: Once a feature is stable, rewrite it in C, add it to C's command registry, and delete it from Lisp.
 * **Result**: The base C editor continuously grows stronger, while Lisp remains your dynamic research lab.
+
+### 3. File Architecture: Basalt & Lava Split
+
+This section outlines the architectural division of the Magmacs source files. By separating our C components from the Lisp layer, we divide the codebase into three tiers:
+
+#### The Molten Lava (Lisp Policy)
+*Defines key dispatching, editing commands, and user inputs. These components are moving to Lisp to enable dynamic runtime extension and fully customizable key bindings without recompilation.*
+* `dispatch.c`
+* `command.c`
+* `input.c`
+
+#### The Obsidian Crust (C Data & Lisp Bridge)
+*Manages speed-critical data structures (gap buffers, windows, viewports) in C, while exposing their interfaces to Lisp through FFI bindings to keep the C speed but Lisp flexibility.*
+* `buffer.c`
+* `window.c`
+* `ecl_bridge.c`
+* `editor.h`
+
+#### The Basalt Bedrock (C Drivers)
+*Acts as the static host platform. It handles terminal setup, boots the Lisp runtime, routes raw OS events, and performs high-speed screen redrawing.*
+* `render.c`
+* `terminal.c`
+* `main.c`
