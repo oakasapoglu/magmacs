@@ -36,3 +36,8 @@ make lava
 *   **Run**: `make run` executes the compiled binary (`./build/magmacs`).
 *   **Clean**: `make clean` removes the `build/` directory and intermediate object files.
 *   **Dependency Check**: `make check-deps` runs validation checks for standard compiler, ncurses, and ECL settings.
+
+## License
+
+This project is licensed under the Apache License, Version 2.0. See the [LICENSE](LICENSE) file for the full text.
+
