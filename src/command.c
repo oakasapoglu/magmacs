@@ -186,9 +186,11 @@ void command_save_buffer(void) {
 
 void command_execute_extended_command(void) {}
 
+void command_eval_expression(void) {}
+
+void command_eval_last_sexp(void) {}
+void command_eval_buffer(void) {}
 void command_eval_region(void) {}
 void command_switch_to_buffer(void) {}
-void command_eval_buffer(void) {}
-void command_eval_last_sexp(void) {}
 void command_global_set_key(void) {}
 void command_other_window(void) {}
