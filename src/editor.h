@@ -35,13 +35,13 @@ typedef struct Window Window;
 Window *window_create(Buffer *buf);
 void window_free(Window *win);
 Buffer *window_get_buffer(const Window *win);
-size_t  window_get_cursor(const Window *win);
-int     window_get_scroll_row(const Window *win);
+size_t window_get_cursor(const Window *win);
+int window_get_scroll_row(const Window *win);
 Window *window_get_next(const Window *win);
-void    window_set_buffer(Window *win, Buffer *buf);
-void    window_set_cursor(Window *win, size_t cursor);
-void    window_set_scroll_row(Window *win, int scroll_row);
-void    window_set_next(Window *win, Window *next);
+void window_set_buffer(Window *win, Buffer *buf);
+void window_set_cursor(Window *win, size_t cursor);
+void window_set_scroll_row(Window *win, int scroll_row);
+void window_set_next(Window *win, Window *next);
 
 // Represents the global editor state
 typedef struct {
@@ -111,11 +111,15 @@ void command_cursor_bol(void);
 void command_cursor_eol(void);
 void command_cursor_bof(void);
 void command_cursor_eof(void);
+
 void command_buffer_switch(void);
 void command_execute_extended_command(void);
+void command_eval_expression(void);
+
 void command_eval_buffer(void);
 void command_eval_region(void);
 void command_eval_last_sexp(void);
+
 void command_global_set_key(void);
 void command_switch_to_buffer(void);
 void command_other_window(void);
