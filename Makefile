@@ -31,7 +31,7 @@ lava: check-deps
 	@mkdir -p $(BUILD_DIR)
 	@echo "lava" > $(BUILD_DIR)/.mode
 	@$(MAKE) $(TARGET) \
-		MODE_CFLAGS="-DWITH_ECL $$(ecl-config --cflags)" \
+		MODE_CFLAGS="-DWITH_ECL -I/opt/homebrew/opt/bdw-gc/include $$(ecl-config --cflags)" \
 		MODE_LIBS="$$(ecl-config --libs)"
 
 
