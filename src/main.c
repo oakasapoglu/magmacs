@@ -2,11 +2,32 @@
 
 EditorState E;
 
+void editor_init(void) {
+  Buffer *scratch = buffer_create("*scratch*", NULL);
+  Window *win = window_create(scratch);
+  
+  E.buffers = scratch;
+  E.windows = win;
+  E.current_window = win;
+  
+  E.screen_rows = 0;
+  E.screen_cols = 0;
+  E.message[0] = '\0';
+}
+
+void editor_teardown(void) {
+  window_free(E.current_window);
+  buffer_free(E.buffers);
+}
+
 int main(int argc, char **argv) {
   (void)argc;
   (void)argv;
 
-  // Initialize terminal
+  // Initialize editor state first
+  editor_init();
+
+  // Initialize terminal next
   terminal_init();
 
   // Main editor loop
@@ -15,7 +36,11 @@ int main(int argc, char **argv) {
     dispatch_key(key);
   }
 
-  // Clean up
+  // Clean up terminal first
   terminal_teardown();
+
+  // Clean up editor state last
+  editor_teardown();
+
   return 0;
 }
