@@ -117,6 +117,7 @@ char *read_from_minibuffer(const char *prompt);
 void command_buffer_switch(void);
 void command_execute_extended_command(void);
 void command_eval_expression(void);
+void command_print_expression(void);
 
 void command_eval_buffer(void);
 void command_eval_region(void);
