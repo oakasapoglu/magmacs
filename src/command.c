@@ -164,15 +164,7 @@ void command_delete_forward(void) {
   buffer_delete_forward(buf);
 }
 
-// stubs
-
-void command_execute_extended_command(void) {}
-void command_eval_region(void) {}
-void command_switch_to_buffer(void) {}
-void command_eval_buffer(void) {}
-void command_eval_last_sexp(void) {}
-void command_global_set_key(void) {}
-void command_other_window(void) {}
+// some commands
 
 void command_quit(void) { quit_editor = true; }
 
@@ -189,3 +181,14 @@ void command_save_buffer(void) {
              "No file name -- use C-x C-w to write to a file");
   }
 }
+
+// stubs
+
+void command_execute_extended_command(void) {}
+
+void command_eval_region(void) {}
+void command_switch_to_buffer(void) {}
+void command_eval_buffer(void) {}
+void command_eval_last_sexp(void) {}
+void command_global_set_key(void) {}
+void command_other_window(void) {}
